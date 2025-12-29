@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الخريج | لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="container container-fluid" style="width: 95%;">
+            <nav>
+                <div class="logo">
+                    <ion-icon name="school-outline"></ion-icon>
+                    <span>بوابة الخريج</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="welcomeMsg" style="font-weight: 600; color: var(--primary-dark);">مرحباً، ...</span>
+                    <button onclick="app.logout()" class="btn btn-sm btn-danger">
+                        <ion-icon name="log-out-outline"></ion-icon>
+                        خروج
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="width: 95%; max-width: 1400px; padding-top: 1rem;">
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <aside class="sidebar fade-in">
+                <div class="text-center mb-4">
+                    <div
+                        style="width: 80px; height: 80px; background: var(--border-color); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                        <ion-icon name="person" style="font-size: 3rem; color: var(--text-muted);"></ion-icon>
+                    </div>
+                    <h3 id="sidebarName">اسم الطالب</h3>
+                    <p class="text-muted" style="font-size: 0.9rem;">202410293</p>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><button onclick="app.navigate('profile')" class="active" id="nav-profile"><ion-icon
+                                name="person-circle-outline"></ion-icon> بياناتي الشخصية </button></li>
+                    <li><button onclick="app.navigate('requests')" id="nav-requests"><ion-icon
+                                name="document-text-outline"></ion-icon> طلباتي السابقة </button></li>
+                    <li><button onclick="app.navigate('new-request')" id="nav-new-request"><ion-icon
+                                name="add-circle-outline"></ion-icon> تقديم طلب جديد </button></li>
+                    <li><button onclick="app.navigate('jobs')" id="nav-jobs"><ion-icon
+                                name="briefcase-outline"></ion-icon> الفرص الوظيفية </button></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section id="main-content" class="fade-in delay-100">
+                <!-- Profile Section -->
+                <div id="view-profile" class="view-section">
+                    <div class="card">
+                        <h2 class="mb-4 flex items-center gap-2">
+                            <ion-icon name="id-card-outline" style="color: var(--accent-color);"></ion-icon>
+                            البيانات الشخصية
+                        </h2>
+                        <form id="profileForm" onsubmit="app.handleProfileUpdate(event)">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="input-group">
+                                    <label>الاسم الكامل</label>
+                                    <input type="text" id="p_name" readonly disabled style="background: #f8fafc;">
+                                </div>
+                                <div class="input-group">
+                                    <label>الرقم الجامعي</label>
+                                    <input type="text" id="p_id" readonly disabled style="background: #f8fafc;">
+                                </div>
+                                <div class="input-group">
+                                    <label>الكلية / التخصص</label>
+                                    <input type="text" id="p_major" readonly disabled style="background: #f8fafc;">
+                                </div>
+                                <div class="input-group">
+                                    <label>سنة التخرج</label>
+                                    <input type="text" id="p_year" readonly disabled style="background: #f8fafc;">
+                                </div>
+                                <div class="input-group">
+                                    <label>رقم الهاتف</label>
+                                    <input type="tel" id="p_phone" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>البريد الإلكتروني</label>
+                                    <input type="email" id="p_email" required>
+                                </div>
+                            </div>
+                            <div class="text-center mt-4">
+                                <button type="submit" class="btn btn-primary">
+                                    <ion-icon name="save-outline"></ion-icon>
+                                    حفظ التعديلات
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Requests List Section -->
+                <div id="view-requests" class="view-section hidden">
+                    <div class="card">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2>سجل الطلبات</h2>
+                            <button onclick="app.navigate('new-request')" class="btn btn-sm btn-accent">
+                                <ion-icon name="add"></ion-icon>
+                                طلب جديد
+                            </button>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>نوع الطلب</th>
+                                        <th>تاريخ التقديم</th>
+                                        <th>الحالة</th>
+                                        <th>ملاحظات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <div id="noRequestsMsg" class="text-center p-4 text-muted hidden">لا توجد طلبات سابقة</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- New Request Section -->
+                <div id="view-new-request" class="view-section hidden">
+                    <div class="card">
+                        <h2 class="mb-4">تقديم طلب جديد</h2>
+                        <form onsubmit="app.handleNewRequest(event)">
+                            <div class="input-group">
+                                <label>نوع الطلب</label>
+                                <select id="req_type" required>
+                                    <option value="" disabled selected>-- اختر الخدمة المطلوبة --</option>
+                                    <option value="إفادة تخرج">إفادة تخرج (لمن يهمه الأمر)</option>
+                                    <option value="شهادة تخرج أصلية">شهادة تخرج أصلية (بدل فاقد)</option>
+                                    <option value="كشف درجات">كشف درجات أكاديمي (Transcript)</option>
+                                    <option value="توصية أكاديمية">توصية أكاديمية</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>ملاحظات إضافية (اختياري)</label>
+                                <textarea id="req_notes" rows="4"
+                                    placeholder="أضف أي تفاصيل قد تساعدنا في خدمة طلبك..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <ion-icon name="paper-plane-outline"></ion-icon>
+                                إرسال الطلب
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Jobs Section -->
+                <div id="view-jobs" class="view-section hidden">
+                    <h2 class="mb-4">الفرص الوظيفية والإعلانات</h2>
+                    <div class="grid grid-cols-2 gap-4" id="jobsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div id="noJobsMsg" class="hidden text-center p-6 card">
+                        <p class="text-muted">لا تتوفر فرص وظيفية حالياً.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toastMsg">تمت العملية بنجاح</span>
+    </div>
+
+    <!-- Script -->
+    <script src="js/script.js"></script>
+    <script>
+        // Init logic for Graduate page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Assume "stud_1" is logged in for demo if no session
+            // In a real app we'd check session. For this mock, I will force a user login in script.js specific init
+            app.initGraduate();
+        });
+    </script>
+</body>
+
+</html>

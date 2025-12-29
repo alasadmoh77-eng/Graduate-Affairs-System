@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الإدارة | شؤون الخريجين</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <header style="background: var(--primary-dark);">
+        <div class="container container-fluid" style="width: 95%;">
+            <nav>
+                <div class="logo" style="color: white;">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    <span>لوحة تحكم الإدارة</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span style="font-weight: 600; color: var(--text-light);">مدير النظام</span>
+                    <button onclick="app.logout()" class="btn btn-sm btn-danger">
+                        <ion-icon name="log-out-outline"></ion-icon>
+                        خروج
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="width: 95%; max-width: 1400px; padding-top: 1rem;">
+        <div class="dashboard-grid">
+            <!-- Sidebar -->
+            <aside class="sidebar fade-in">
+                <ul class="sidebar-menu">
+                    <li><button onclick="app.navigate('dashboard')" class="active" id="nav-dashboard"><ion-icon
+                                name="stats-chart-outline"></ion-icon> نظرة عامة </button></li>
+                    <li><button onclick="app.navigate('requests-manage')" id="nav-requests-manage"><ion-icon
+                                name="file-tray-full-outline"></ion-icon> إدارة الطلبات <span id="pendingCountBadge"
+                                class="badge badge-pending hidden" style="margin-right:auto;">0</span></button></li>
+                    <li><button onclick="app.navigate('graduates')" id="nav-graduates"><ion-icon
+                                name="people-outline"></ion-icon> قائمة الخريجين </button></li>
+                    <li><button onclick="app.navigate('post-job')" id="nav-post-job"><ion-icon
+                                name="megaphone-outline"></ion-icon> نشر إعلان / وظيفة </button></li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <section id="main-content" class="fade-in delay-100">
+
+                <!-- Dashboard/Stats Section -->
+                <div id="view-dashboard" class="view-section">
+                    <h2 class="mb-4">نظرة عامة على النظام</h2>
+                    <div class="grid grid-cols-3 gap-4 mb-4">
+                        <div class="card flex flex-col items-center justify-center p-6">
+                            <ion-icon name="people" style="font-size: 3rem; color: var(--primary-color);"></ion-icon>
+                            <h3 class="mt-2" id="stat-grads">0</h3>
+                            <p class="text-muted">إجمالي الخريجين</p>
+                        </div>
+                        <div class="card flex flex-col items-center justify-center p-6">
+                            <ion-icon name="documents" style="font-size: 3rem; color: var(--warning);"></ion-icon>
+                            <h3 class="mt-2" id="stat-requests">0</h3>
+                            <p class="text-muted">طلبات قيد المعالجة</p>
+                        </div>
+                        <div class="card flex flex-col items-center justify-center p-6">
+                            <ion-icon name="briefcase" style="font-size: 3rem; color: var(--success);"></ion-icon>
+                            <h3 class="mt-2" id="stat-jobs">0</h3>
+                            <p class="text-muted">فرص متاحة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Requests Management Section -->
+                <div id="view-requests-manage" class="view-section hidden">
+                    <div class="card">
+                        <h2 class="mb-4">إدارة الطلبات الواردة</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الطالب</th>
+                                        <th>نوع الآستمارة</th>
+                                        <th>التاريخ</th>
+                                        <th>الحالة الحالية</th>
+                                        <th>الإجراء</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminRequestsTable">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                            <div id="adminNoRequests" class="hidden text-center p-4">لا توجد طلبات</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graduates List Section -->
+                <div id="view-graduates" class="view-section hidden">
+                    <div class="card">
+                        <h2 class="mb-4">قاعدة بيانات خريجي الجامعة</h2>
+                        <div class="input-group">
+                            <input type="text" id="searchGrad" placeholder="بحث بالاسم أو الرقم الجامعي..."
+                                onkeyup="app.filterGraduates(this.value)">
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>الرقم الجامعي</th>
+                                        <th>الاسم</th>
+                                        <th>التخصص</th>
+                                        <th>سنة التخرج</th>
+                                        <th>المعدل</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="graduatesTable">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post Job Section -->
+                <div id="view-post-job" class="view-section hidden">
+                    <div class="card">
+                        <h2 class="mb-4">إضافة إعلان أو فرصة وظيفية</h2>
+                        <form onsubmit="app.handlePostJob(event)">
+                            <div class="input-group">
+                                <label>عنوان الإعلان</label>
+                                <input type="text" id="job_title" required placeholder="مثال: مطلوب مهندس برمجيات">
+                            </div>
+                            <div class="input-group">
+                                <label>الشركة / الجهة المعلنة</label>
+                                <input type="text" id="job_company" required>
+                            </div>
+                            <div class="input-group">
+                                <label>وصف الوظيفة والمتطلبات</label>
+                                <textarea id="job_desc" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <ion-icon name="add-circle"></ion-icon>
+                                نشر الإعلان
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Action on Request -->
+    <div id="actionModal" class="login-modal hidden"
+        style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 3000; display: flex; align-items: center; justify-content: center;">
+        <div class="card" style="width: 100%; max-width: 400px;">
+            <h3>معالجة الطلب</h3>
+            <p id="actionReqInfo" class="text-muted mb-4"></p>
+
+            <form onsubmit="app.submitRequestAction(event)">
+                <input type="hidden" id="actionReqId">
+                <div class="input-group">
+                    <label>تحديث الحالة</label>
+                    <select id="actionStatus">
+                        <option value="قيد المعالجة">قيد المعالجة</option>
+                        <option value="مكتمل">مكتمل (قبول)</option>
+                        <option value="مرفوض">مرفوض</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>ملاحظات الإدارة (تظهر للطالب)</label>
+                    <textarea id="actionNotes" rows="3"></textarea>
+                </div>
+                <div class="flex justify-between">
+                    <button type="button" onclick="document.getElementById('actionModal').classList.add('hidden')"
+                        class="btn btn-secondary">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ القرار</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"><span id="toastMsg"></span></div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mock Login as Admin
+            app.initAdmin();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام خدمات شؤون الخريجين | الرئيسية</title>
+    <meta name="description" content="منصة إلكترونية شاملة لخدمة خريجي الجامعة وتسهيل إجراءاتهم الإدارية والمهنية.">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <ion-icon name="school-outline"></ion-icon>
+                    <span>جامعة المستقبل</span>
+                </div>
+                <ul class="nav-links hidden-mobile">
+                    <li><a href="#" class="active">الرئيسية</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#about">عن النظام</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+                <div class="auth-buttons">
+                    <button class="btn btn-primary btn-sm" onclick="openLoginModal()">
+                        <ion-icon name="log-in-outline"></ion-icon>
+                        الدخول للنظام
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+        <div class="container">
+            <span class="badge badge-success mb-4" style="display:inline-block">بوابة الخدمات الإلكترونية</span>
+            <h1>نظام خدمات شؤون الخريجين</h1>
+            <p>منصتك المتكاملة لإدارة مسيرتك ما بعد التخرج. استخرج وثائقك، تابع الطلبات، واكتشف فرص العمل في مكان واحد.</p>
+            <div class="flex justify-center gap-4">
+                <button onclick="openLoginModal()" class="btn btn-primary">
+                    ابدأ الآن
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                </button>
+                <a href="#services" class="btn btn-secondary">
+                    تعرف على الخدمات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="container">
+        <div class="text-center mb-4">
+            <h2 style="color: var(--primary-dark); font-size: 2rem;">خدماتنا الرقمية</h2>
+            <p class="text-muted">نقدم مجموعة واسعة من الخدمات لتسهيل حياتك المهنية</p>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4 mt-4">
+            <!-- Service 1 -->
+            <div class="card fade-in delay-100">
+                <div style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;">
+                    <ion-icon name="document-text-outline"></ion-icon>
+                </div>
+                <h3>طلب الوثائق</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">
+                    استخرج شهادات التخرج، كشف الدرجات، وإفادات حسن السيرة والسلوك إلكترونيًا.
+                </p>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="card fade-in delay-200">
+                <div style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;">
+                    <ion-icon name="briefcase-outline"></ion-icon>
+                </div>
+                <h3>بوابة الفرص الوظيفية</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">
+                    تصفح أحدث الوظائف المطروحة من شركاء الجامعة وقدم عليها مباشرة.
+                </p>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="card fade-in delay-300">
+                <div style="font-size: 2.5rem; color: var(--accent-color); margin-bottom: 1rem;">
+                    <ion-icon name="id-card-outline"></ion-icon>
+                </div>
+                <h3>تحديث البيانات</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.9rem;">
+                    حافظ على بيانات التواصل الخاصة بك محدثة لضمان وصول كافة الإشعارات الهامة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats/Info Section -->
+    <section class="container mt-4 mb-4">
+        <div class="card" style="background: var(--primary-dark); color: white; border: none;">
+            <div class="flex flex-col items-center text-center p-4">
+                <h2 style="color: white;">نسعى لخدمتك دائمًا</h2>
+                <p style="color: var(--text-light); max-width: 600px; margin-top: 1rem;">
+                    فريق شؤون الخريجين يعمل على مدار الساعة لضمان تجربة مستخدم سلسة وفعالة لجميع خريجينا الأعزاء.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center" style="border-top: 1px solid var(--border-color); padding-top: 2rem;">
+            <p style="color: var(--text-muted);">جميع الحقوق محفوظة &copy; 2024 - جامعة المستقبل - شؤون الخريجين</p>
+        </div>
+    </footer>
+
+    <!-- Login Modal Mockup -->
+    <div id="loginModal" class="login-modal hidden" style="position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 3000; display: flex; align-items: center; justify-content: center;">
+        <div class="card" style="width: 100%; max-width: 400px; animation: fadeIn 0.3s ease;">
+            <div class="flex justify-between items-center mb-4">
+                <h3>الدخول للنظام</h3>
+                <button onclick="closeLoginModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <p class="mb-4 text-muted">اختر نوع الحساب للمتابعة</p>
+            
+            <div class="flex flex-col gap-2">
+                <a href="graduate.html" class="btn btn-outline btn-secondary" style="justify-content: space-between;">
+                    <span>دخول الخريجين</span>
+                    <ion-icon name="person-outline"></ion-icon>
+                </a>
+                <a href="admin.html" class="btn btn-outline" style="background: var(--primary-dark); color: white; justify-content: space-between;">
+                    <span>دخول الإدارة</span>
+                    <ion-icon name="settings-outline"></ion-icon>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.remove('hidden');
+        }
+        function closeLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.add('hidden');
+        }
+        // Close on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target == modal) {
+                closeLoginModal();
+            }
+        }
+    </script>
+</body>
+</html>
